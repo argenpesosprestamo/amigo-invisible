@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoría del amigo invisible</title>
+<meta name="claude:search" content="Juego de pistas para un amigo invisible de oficina, con forma de expediente de auditoría. La persona resuelve tres controles para deducir qué regalo recibió y después pide evidencias para descubrir quién se lo regaló. Se ve como un atardecer de costa con palmeras, paneles oscuros con bordes de neón rosa y celeste y títulos gruesos inclinados. También sirve como búsqueda del tesoro o adivinanza de regalo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Un solo mundo visual: atardecer de costa con neón. Cielo violeta a naranja, paneles oscuros con borde rosa, títulos gruesos inclinados. Una columna angosta para el celular. */
+:root{
+  --papel:#1a0b2e; --hoja:rgba(24,9,46,.82); --tinta:#fff3fa; --gris:#e2bff0; --linea:rgba(255,110,190,.45);
+  --sello:#ff4fa3; --resalta:rgba(0,229,255,.14); --ok:#3dffb0; --cian:#00e5ff; --sol:#ffb23c;
+  --maquina:"Anton","Arial Narrow",Impact,sans-serif; --texto:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--papel);color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.5;
+  background-image:linear-gradient(180deg,#1a0b2e 0%,#4a1470 30%,#b0237f 55%,#ff5a7a 72%,#ff9a3c 88%,#ffd36e 100%);background-attachment:fixed}
+main{position:relative;z-index:1}
+.fondo{position:fixed;left:0;right:0;bottom:0;width:100%;height:44vh;pointer-events:none;z-index:0}
+main{max-width:480px;margin:0 auto;padding:20px 16px 48px}
+h1,h2{font-family:var(--maquina);font-weight:400;text-wrap:balance;margin:0;text-transform:uppercase;letter-spacing:.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+.pant{display:none}.pant.on{display:block}
+.hoja{background:var(--hoja);border:2px solid var(--sello);border-radius:14px;padding:22px 18px;box-shadow:0 0 0 1px rgba(0,229,255,.35),0 0 28px rgba(255,79,163,.45),0 18px 40px rgba(10,2,24,.55);position:relative;backdrop-filter:blur(6px)}
+.eti{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.btn{display:block;width:100%;padding:14px 16px;border:0;background:linear-gradient(90deg,var(--sello),var(--sol));color:#1a0b2e;border-radius:10px;font-family:var(--maquina);font-size:21px;letter-spacing:.03em;text-transform:uppercase;box-shadow:0 0 18px rgba(255,79,163,.55)}
+.btn.sec{background:transparent;color:var(--cian);border:2px solid var(--cian);box-shadow:0 0 14px rgba(0,229,255,.35)}
+.btn:active{transform:translateY(1px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="fondo" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset="1" stop-color="#ff5a7a"/></linearGradient></defs>
+  <circle cx="200" cy="215" r="78" fill="url(#sol)" opacity=".9"/>
+  <g fill="#b0237f" opacity=".55"><rect x="110" y="200" width="180" height="5"/><rect x="110" y="216" width="180" height="6"/><rect x="110" y="234" width="180" height="8"/></g>
+  <rect x="0" y="262" width="400" height="38" fill="#1a0b2e"/>
+  <g stroke="#12061f" stroke-linecap="round" fill="none">
+    <path d="M52 300 Q60 220 46 150" stroke-width="7"/>
+    <path d="M46 150 Q20 128 -4 146M46 150 Q24 112 2 108M46 150 Q44 108 30 90M46 150 Q66 112 88 104M46 150 Q78 130 100 142M46 150 Q70 150 86 172" stroke-width="6"/>
+    <path d="M352 300 Q342 236 358 176" stroke-width="6"/>
+    <path d="M358 176 Q334 156 312 170M358 176 Q340 142 320 136M358 176 Q358 140 346 124M358 176 Q378 144 398 138M358 176 Q386 160 404 172M358 176 Q380 180 392 198" stroke-width="5"/>
+  </g>
+</svg>
+<main>
+
+<!-- ============ PORTADA ============ -->
+<style>
+.cab{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid var(--cian);padding-bottom:10px;margin-bottom:18px}
+.portada h1{font-size:46px;line-height:1.02;margin:6px 0 14px;transform:skewX(-7deg);background:linear-gradient(180deg,#ffe98a 0%,#ff9a3c 45%,#ff4fa3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(10,2,24,.6))}
+.ficha{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:18px 0;font-size:15px}
+.ficha dt{font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--gris);padding-top:3px}
+.ficha dd{margin:0}
+.sello{position:absolute;right:12px;top:64px;font-family:var(--maquina);color:var(--cian);border:2px solid var(--cian);padding:3px 10px;border-radius:6px;transform:rotate(8deg);font-size:14px;letter-spacing:.12em;text-shadow:0 0 10px var(--cian);box-shadow:0 0 12px rgba(0,229,255,.5);background:rgba(24,9,46,.7)}
+.portada p{margin:0 0 18px}
+</style>
+<section class="pant on" id="p-portada">
+  <div class="hoja portada">
+    <div class="cab"><span class="eti">Expediente AI-2026</span><span class="eti">Folio 1 de 4</span></div>
+    <span class="sello" aria-hidden="true">CONFIDENCIAL</span>
+    <p class="eti">Auditoría extraordinaria</p>
+    <h1>El caso del amigo invisible</h1>
+    <dl class="ficha">
+      <dt>Auditora</dt><dd>Soledad, Gerenta de Auditoría y Calidad</dd>
+      <dt>Alcance</dt><dd>Un paquete sin remitente</dd>
+      <dt>Objetivo</dt><dd>Determinar qué contiene y quién es el responsable</dd>
+      <dt>Plazo</dt><dd>Antes de abrir el paquete</dd>
+    </dl>
+    <p>Soledad: alguien de la empresa te dejó un regalo y no firmó. El procedimiento tiene dos partes: primero deducís el objeto, después identificás al responsable. Cuanta menos evidencia pidas, mejor calificación.</p>
+    <button class="btn" id="b-iniciar">Iniciar auditoría</button>
+  </div>
+</section>
+
+<!-- ============ PARTE 1: EL OBJETO ============ -->
+<style>
+.paso{display:flex;gap:6px;margin:0 0 16px}
+.paso i{flex:1;height:6px;background:var(--linea);border-radius:3px}
+.paso i.h{background:var(--cian);box-shadow:0 0 10px var(--cian)}
+.evid{background:var(--resalta);padding:12px 14px;border-left:5px solid var(--cian);border-radius:0 10px 10px 0;font-weight:600;font-size:19px;line-height:1.35;margin:12px 0 16px}
+.preg{font-weight:600;margin:0 0 12px}
+.ops{display:grid;gap:10px}
+.op{text-align:left;padding:14px;border:2px solid var(--sello);background:rgba(255,79,163,.1);border-radius:10px;font-size:17px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+.op.mal{border-color:var(--sol);color:var(--sol);animation:tiembla .3s}
+.op.tach{text-decoration:line-through;color:var(--gris);border-color:var(--linea);background:transparent;opacity:.6}
+.op[disabled]{cursor:default}
+.nota{min-height:26px;margin:12px 0 0;font-size:15px;color:var(--sol);font-weight:600}
+.nota.bien{color:var(--ok)}
+@keyframes tiembla{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+</style>
+<section class="pant" id="p-objeto">
+  <div class="hoja">
+    <div class="cab"><span class="eti">Parte 1 · El objeto</span><span class="eti" id="o-folio">Control 1 de 3</span></div>
+    <div class="paso" id="o-paso" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="eti">Evidencia relevada</p>
+    <div class="evid" id="o-evid"></div>
+    <p class="preg" id="o-preg"></p>
+    <div class="ops" id="o-ops"></div>
+    <p class="nota" id="o-nota" role="status"></p>
+  </div>
+</section>
+
+<!-- ============ INTERVALO: ABRIR EL PAQUETE ============ -->
+<style>
+.dict{font-family:var(--maquina);font-size:38px;line-height:1.08;margin:8px 0 14px;transform:skewX(-6deg)}
+.dict mark{background:none;color:var(--sol);text-shadow:0 0 16px rgba(255,178,60,.7)}
+</style>
+<section class="pant" id="p-abrir">
+  <div class="hoja">
+    <div class="cab"><span class="eti">Dictamen parcial</span><span class="eti">Folio 2 de 4</span></div>
+    <p class="eti">Objeto auditado</p>
+    <h2 class="dict">Es una <mark>agenda diaria</mark>.</h2>
+    <p>Verificación física: abrí el paquete y comprobá el dictamen. Ojo, que el inventario puede no estar completo.</p>
+    <p id="a-err" class="eti" style="margin:0 0 18px"></p>
+    <button class="btn" id="b-parte2">Verificado. Ahora, el responsable</button>
+  </div>
+</section>
+
+<!-- ============ PARTE 2: EL RESPONSABLE ============ -->
+<style>
+.lista{list-style:none;margin:10px 0 16px;padding:0;display:grid;gap:10px}
+.lista li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:12px;border:1px dashed var(--linea);border-radius:10px;background:rgba(255,255,255,.04)}
+.lista li:last-child{border:2px solid var(--cian);background:var(--resalta);box-shadow:0 0 14px rgba(0,229,255,.3)}
+.lista b{font-family:var(--mono);font-size:13px;padding-top:3px;color:var(--cian)}
+.lista span{font-weight:600;font-size:17px;line-height:1.35}
+.resp{display:grid;gap:10px;margin-top:6px}
+.resp label{font-weight:600}
+.resp input{font:inherit;font-size:18px;padding:13px 12px;border:2px solid var(--sello);border-radius:10px;background:rgba(255,255,255,.08);color:var(--tinta);width:100%}
+.resp input::placeholder{color:var(--gris);opacity:.8}
+</style>
+<section class="pant" id="p-quien">
+  <div class="hoja">
+    <div class="cab"><span class="eti">Parte 2 · El responsable</span><span class="eti" id="q-cont">Evidencia 1 de 9</span></div>
+    <p style="margin:0">Estas son las evidencias sobre quien dejó el paquete. Podés dar tu dictamen cuando quieras o pedir una más.</p>
+    <ol class="lista" id="q-lista"></ol>
+    <form class="resp" id="q-form" autocomplete="off">
+      <label for="q-nombre">¿Quién es el responsable?</label>
+      <input id="q-nombre" type="text" inputmode="text" placeholder="Escribí el nombre" autocapitalize="words">
+      <button class="btn" type="submit">Presentar dictamen</button>
+      <button class="btn sec" type="button" id="b-otra">Pedir otra evidencia</button>
+    </form>
+    <p class="nota" id="q-nota" role="status"></p>
+  </div>
+</section>
+
+<!-- ============ INFORME FINAL ============ -->
+<style>
+.final h2{font-size:30px;line-height:1.15;margin:6px 0 4px}
+.final .quien{font-family:var(--maquina);font-size:72px;line-height:1;margin:14px 0 6px;text-transform:uppercase;transform:skewX(-7deg);background:linear-gradient(180deg,#ffe98a 0%,#ff9a3c 45%,#ff4fa3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(10,2,24,.6))}
+.final .sello{top:auto;bottom:18px;right:16px;color:var(--ok);border-color:var(--ok);transform:rotate(-8deg);font-size:18px;text-shadow:0 0 10px var(--ok);box-shadow:0 0 12px rgba(61,255,176,.45)}
+.calif{border:2px solid var(--cian);border-radius:10px;padding:12px 14px;margin:18px 0}
+.calif b{display:block;font-family:var(--maquina);font-weight:400;font-size:26px;text-transform:uppercase;color:var(--sol)}
+.extra{background:rgba(255,79,163,.14);border-left:5px solid var(--sello);border-radius:0 10px 10px 0;padding:12px 14px;margin:0 0 18px}
+.firma{font-weight:600;font-size:17px;margin:0 0 56px}
+#confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+</style>
+<section class="pant" id="p-final">
+  <div class="hoja final">
+    <div class="cab"><span class="eti">Informe final</span><span class="eti">Folio 4 de 4</span></div>
+    <p class="eti">Responsable identificado</p>
+    <p class="quien" id="f-nombre"></p>
+    <p class="eti" id="f-area"></p>
+    <div class="calif"><span class="eti">Calificación de la auditora</span><b id="f-calif"></b><span id="f-det"></span></div>
+    <div class="extra"><span class="eti">Hallazgo adicional no declarado</span><br>El paquete trae algo más que no figuraba en el alcance. Revisalo bien antes de cerrar el expediente.</div>
+    <p class="firma">Sin observaciones. Feliz Navidad y muy buen 2027.<br><span id="f-firma"></span></p>
+    <span class="sello" aria-hidden="true">CONFORME</span>
+  </div>
+</section>
+
+</main>
+<canvas id="confeti" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+  // El nombre va cifrado para que no se lea de un vistazo en el código.
+  var K=function(a){return a.map(function(c){return String.fromCharCode(c-3)}).join('')};
+  var NOMBRE=K([69,117,108,100,113]), AREA=K([80,100,117,110,104,119,108,113,106]);
+  var OPS=[['pul','Set de 3 pulseras'],['age','Agenda diaria'],['col','Collar con dijes']];
+  var CONTROLES=[
+    {e:'El objeto auditado es uno solo. No viene de a tres ni hace ruido en la muñeca.',p:'¿Qué opción de tu lista queda descartada?',ok:'pul',bien:'Correcto. Las pulseras quedan fuera del alcance.'},
+    {e:'No se cuelga del cuello ni lleva corazones.',p:'¿Qué otra opción descartás?',ok:'col',bien:'Correcto. El collar queda descartado.'},
+    {e:'Tiene 365 páginas en blanco esperando a alguien que planifica todo y no deja nada sin fecha.',p:'Dictamen: ¿cuál es el objeto auditado?',ok:'age',bien:'Dictamen correcto.'}
+  ];
+  var EVID=[
+    'Sus vacaciones solo valen si vuelve con arena en la valija.',
+    'Por la calle se da vuelta a mirar, pero autos.',
+    'Su comida favorita no llega por delivery: lleva fuego, paciencia y un aplauso para el asador.',
+    'Cuando llega a su casa agarra el joystick: le gusta jugar a la Play.',
+    'Los sábados a la mañana no está disponible. Tiene partido de fútbol.',
+    'Tiene el corazón rojo y jura que hay un solo Rey de Copas.',
+    'En sus auriculares manda la bachata de Romeo Santos.',
+    'En su casa lo recibe una perrita que se llama Nala.',
+    'Trabaja en '+AREA+'.'
+  ];
+  var S={scr:'portada',q:0,err:0,ev:1,tries:0,desc:[]};
+  var $=function(i){return document.getElementById(i)};
+  function guardar(){try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(function(){return S})}catch(e){}}
+  function ir(n){S.scr=n;['portada','objeto','abrir','quien','final'].forEach(function(k){$('p-'+k).classList.toggle('on',k===n)});window.scrollTo(0,0);
+    if(n==='objeto')pintarControl();if(n==='abrir')pintarAbrir();if(n==='quien')pintarQuien();if(n==='final')pintarFinal();guardar()}
+
+  function pintarControl(){
+    var c=CONTROLES[S.q];
+    $('o-folio').textContent='Control '+(S.q+1)+' de 3';
+    [].forEach.call($('o-paso').children,function(el,i){el.className=i<=S.q?'h':''});
+    $('o-evid').textContent=c.e;$('o-preg').textContent=c.p;$('o-nota').textContent='';$('o-nota').className='nota';
+    var box=$('o-ops');box.innerHTML='';
+    OPS.forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.className='op';b.textContent=o[1];
+      if(S.desc.indexOf(o[0])>=0){b.classList.add('tach');b.disabled=true}
+      b.addEventListener('click',function(){elegir(o[0],b)});box.appendChild(b);
+    });
+  }
+  function elegir(id,b){
+    var c=CONTROLES[S.q], nota=$('o-nota');
+    if(id!==c.ok){S.err++;b.classList.remove('mal');void b.offsetWidth;b.classList.add('mal');nota.className='nota';nota.textContent='No conformidad: esa respuesta no cierra con la evidencia. Probá otra.';guardar();return}
+    nota.className='nota bien';nota.textContent=c.bien;
+    [].forEach.call($('o-ops').children,function(x){x.disabled=true});
+    if(S.q<2){S.desc.push(id);b.classList.add('tach')}
+    setTimeout(function(){if(S.q<2){S.q++;pintarControl();guardar()}else ir('abrir')},1100);
+  }
+  function pintarAbrir(){$('a-err').textContent=S.err?'No conformidades en la parte 1: '+S.err:'Parte 1 sin no conformidades'}
+
+  function pintarQuien(){
+    var ol=$('q-lista');ol.innerHTML='';
+    for(var i=0;i<S.ev;i++){var li=document.createElement('li'),n=document.createElement('b'),t=document.createElement('span');n.textContent='E'+(i+1);t.textContent=EVID[i];li.appendChild(n);li.appendChild(t);ol.appendChild(li)}
+    $('q-cont').textContent='Evidencia '+S.ev+' de '+EVID.length;
+    $('b-otra').style.display=S.ev>=EVID.length?'none':'';
+  }
+  function limpio(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'')}
+  function dictamen(ev){
+    ev.preventDefault();
+    var v=limpio($('q-nombre').value), n=limpio(NOMBRE), nota=$('q-nota');
+    if(!v){nota.textContent='Escribí un nombre para presentar el dictamen.';return}
+    if(v.indexOf(n)>=0||v.indexOf('braian')>=0||v.indexOf('brayan')>=0){ir('final');return}
+    S.tries++;
+    if(S.ev<EVID.length){S.ev++;pintarQuien();nota.textContent='Dictamen rechazado: no es esa persona. Se libera una evidencia más.'}
+    else nota.textContent='Dictamen rechazado. Ya tenés toda la evidencia: releela con calma.';
+    $('q-nombre').value='';guardar();
+  }
+  function pintarFinal(){
+    $('f-nombre').textContent=NOMBRE;$('f-area').textContent='Área: '+AREA;$('f-firma').textContent=NOMBRE+', tu amigo invisible';
+    var n=S.ev, t, d='Lo resolviste con '+n+' de '+EVID.length+' evidencias'+(S.tries?' y '+S.tries+' dictamen'+(S.tries>1?'es':'')+' rechazado'+(S.tries>1?'s':''):'')+'.';
+    t=n<=3?'Auditora líder':n<=6?'Auditora senior':'Aprobada con observaciones';
+    $('f-calif').textContent=t;$('f-det').textContent=d;
+    confeti();
+  }
+  function confeti(){
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var c=$('confeti'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,col=['#ff4fa3','#00e5ff','#ffb23c','#ffe98a'],ps=[],t0=null;
+    for(var i=0;i<110;i++)ps.push({x:Math.random()*W,y:-Math.random()*H,v:2+Math.random()*4,s:5+Math.random()*7,r:Math.random()*6,c:col[i%4],d:Math.random()*2-1});
+    function f(t){if(!t0)t0=t;x.clearRect(0,0,W,H);ps.forEach(function(p){p.y+=p.v;p.x+=p.d;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+      if(t-t0<4500)requestAnimationFrame(f);else x.clearRect(0,0,W,H)}
+    requestAnimationFrame(f);
+  }
+
+  $('b-iniciar').addEventListener('click',function(){ir('objeto')});
+  $('b-parte2').addEventListener('click',function(){ir('quien')});
+  $('b-otra').addEventListener('click',function(){if(S.ev<EVID.length){S.ev++;pintarQuien();$('q-nota').textContent='';guardar()}});
+  $('q-form').addEventListener('submit',dictamen);
+
+  function start(d){if(d&&d.scr){for(var k in S)if(d[k]!==undefined)S[k]=d[k];ir(S.scr)}}
+  if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);else start((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
+})();
+</script>
+</body>
+</html>
