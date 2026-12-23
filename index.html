@@ -71,7 +71,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-
       <dt>Objetivo</dt><dd>Determinar qué contiene y quién es el responsable</dd>
       <dt>Plazo</dt><dd>Antes de abrir el paquete</dd>
     </dl>
-    <p>Soledad: alguien de la empresa te dejó un regalo y no firmó. El procedimiento tiene dos partes: primero deducís el objeto, después identificás al responsable. Cuanta menos evidencia pidas, mejor calificación.</p>
+    <p>Soledad: alguien de la empresa te dejó un regalo y no firmó. El procedimiento tiene dos partes: primero deducís qué hay en el paquete, después identificás al responsable. Cuanta menos evidencia pidas y menos te equivoques, mejor calificación.</p>
     <button class="btn" id="b-iniciar">Iniciar auditoría</button>
   </div>
 </section>
@@ -87,6 +87,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-
 .op{text-align:left;padding:14px;border:2px solid var(--sello);background:rgba(255,79,163,.1);border-radius:10px;font-size:17px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
 .op.mal{border-color:var(--sol);color:var(--sol);animation:tiembla .3s}
 .op.tach{text-decoration:line-through;color:var(--gris);border-color:var(--linea);background:transparent;opacity:.6}
+.op.conf{border-color:var(--ok);color:var(--ok);background:rgba(61,255,176,.1)}
+.op.conf::after{content:'✓'}
 .op[disabled]{cursor:default}
 .nota{min-height:26px;margin:12px 0 0;font-size:15px;color:var(--sol);font-weight:600}
 .nota.bien{color:var(--ok)}
@@ -94,7 +96,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-
 </style>
 <section class="pant" id="p-objeto">
   <div class="hoja">
-    <div class="cab"><span class="eti">Parte 1 · El objeto</span><span class="eti" id="o-folio">Control 1 de 3</span></div>
+    <div class="cab"><span class="eti">Parte 1 · El paquete</span><span class="eti" id="o-folio">Control 1 de 3</span></div>
     <div class="paso" id="o-paso" aria-hidden="true"><i></i><i></i><i></i></div>
     <p class="eti">Evidencia relevada</p>
     <div class="evid" id="o-evid"></div>
@@ -112,9 +114,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-
 <section class="pant" id="p-abrir">
   <div class="hoja">
     <div class="cab"><span class="eti">Dictamen parcial</span><span class="eti">Folio 2 de 4</span></div>
-    <p class="eti">Objeto auditado</p>
-    <h2 class="dict">Es una <mark>agenda diaria</mark>.</h2>
-    <p>Verificación física: abrí el paquete y comprobá el dictamen. Ojo, que el inventario puede no estar completo.</p>
+    <p class="eti">Objetos auditados</p>
+    <h2 class="dict">Una <mark>agenda diaria</mark> y un <mark>set de 3 pulseras</mark>.</h2>
+    <p>Verificación física: abrí el paquete y comprobá que estén los dos.</p>
     <p id="a-err" class="eti" style="margin:0 0 18px"></p>
     <button class="btn" id="b-parte2">Verificado. Ahora, el responsable</button>
   </div>
@@ -151,6 +153,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-
       <input id="q-nombre" type="text" inputmode="text" placeholder="Escribí el nombre" autocapitalize="words">
       <button class="btn" type="submit">Presentar dictamen</button>
       <button class="btn sec" type="button" id="b-otra">Pedir otra evidencia</button>
+      <button class="btn sec" type="button" id="b-rendir" style="display:none">Me rindo: ver el informe</button>
     </form>
     <p class="nota" id="q-nota" role="status"></p>
   </div>
@@ -174,7 +177,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-
     <p class="quien" id="f-nombre"></p>
     <p class="eti" id="f-area"></p>
     <div class="calif"><span class="eti">Calificación de la auditora</span><b id="f-calif"></b><span id="f-det"></span></div>
-    <div class="extra"><span class="eti">Hallazgo adicional no declarado</span><br>Lo que descartaste en el primer control también vino. El set de pulseras no figuraba en el alcance, pero está en el paquete.</div>
+    <div class="extra"><span class="eti">Observación pendiente</span><br>El collar quedó fuera del alcance por restricciones presupuestarias. Se sugiere incluirlo en el próximo ejercicio.</div>
     <p class="firma">Sin observaciones. Feliz Navidad y muy buen 2027.<br><span id="f-firma"></span></p>
     <span class="sello" aria-hidden="true">CONFORME</span>
   </div>
@@ -190,20 +193,20 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-
   var NOMBRE=K([69,117,108,100,113]), AREA=K([80,100,117,110,104,119,108,113,106]);
   var OPS=[['pul','Set de 3 pulseras'],['age','Agenda diaria'],['col','Collar con dijes']];
   var CONTROLES=[
-    {e:'El objeto auditado es uno solo. No viene de a tres ni hace ruido en la muñeca.',p:'¿Qué opción de tu lista queda descartada?',ok:'pul',bien:'Correcto. Las pulseras quedan fuera del alcance.'},
-    {e:'No se cuelga del cuello ni lleva corazones.',p:'¿Qué otra opción descartás?',ok:'col',bien:'Correcto. El collar queda descartado.'},
-    {e:'Tiene 365 páginas en blanco esperando a alguien que planifica todo y no deja nada sin fecha.',p:'Dictamen: ¿cuál es el objeto auditado?',ok:'age',bien:'Dictamen correcto.'}
+    {e:'De tu lista de tres, una quedó afuera. Es la única que guarda un candado sin llave y más de un corazón.',p:'¿Qué opción queda descartada?',ok:'col',t:'desc',bien:'Correcto. El collar queda fuera del alcance.'},
+    {e:'Tiene lomo y no es animal. Tiene hojas y no es planta. Y ya sabe qué vas a hacer el 14 de julio.',p:'¿Cuál es el primer objeto?',ok:'age',t:'conf',bien:'Correcto. Objeto 1 identificado.'},
+    {e:'Son tres hermanas sin principio ni fin. Una es color crema, otra brilla como el oro y la tercera se viste de carey.',p:'¿Cuál es el segundo objeto?',ok:'pul',t:'conf',bien:'Dictamen correcto.'}
   ];
   var EVID=[
-    'Por la calle se da vuelta a mirar, pero autos.',
-    'Cuando llega a su casa agarra el joystick: le gusta jugar a la Play.',
-    'Los sábados a la mañana no está disponible. Tiene partido de fútbol.',
-    'Tiene el corazón rojo y jura que hay un solo Rey de Copas.',
-    'En sus auriculares manda la bachata de Romeo Santos.',
-    'En su casa lo recibe una perrita que se llama Nala.',
-    'Trabaja en '+AREA+'.'
+    'Por la calle se da vuelta a mirar, pero no lo que pensás: lo enamoran cuatro ruedas.',
+    'Acumula horas de vuelo sin moverse del sillón: dos sticks, cuatro botones y un joystick en la mano.',
+    'Su corazón late en Avellaneda, del lado rojo. Jura que hay un solo Rey de Copas.',
+    'En sus auriculares canta un tal Romeo, y no es el de Julieta.',
+    'Los sábados a la mañana no lo busquen: corre atrás de algo redondo con otros veinte.',
+    'En su casa lo recibe una leona de cuatro patas que mueve la cola. Se llama como la novia de Simba.',
+    'Su área vive de campañas, pero no son militares.'
   ];
-  var S={scr:'portada',q:0,err:0,ev:1,tries:0,desc:[]};
+  var S={scr:'portada',q:0,err:0,ev:1,tries:0,desc:[],conf:[],rend:0};
   var $=function(i){return document.getElementById(i)};
   function guardar(){try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(function(){return S})}catch(e){}}
   function ir(n){S.scr=n;['portada','objeto','abrir','quien','final'].forEach(function(k){$('p-'+k).classList.toggle('on',k===n)});window.scrollTo(0,0);
@@ -218,6 +221,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-
     OPS.forEach(function(o){
       var b=document.createElement('button');b.type='button';b.className='op';b.textContent=o[1];
       if(S.desc.indexOf(o[0])>=0){b.classList.add('tach');b.disabled=true}
+      if(S.conf.indexOf(o[0])>=0){b.classList.add('conf');b.disabled=true}
       b.addEventListener('click',function(){elegir(o[0],b)});box.appendChild(b);
     });
   }
@@ -226,7 +230,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-
     if(id!==c.ok){S.err++;b.classList.remove('mal');void b.offsetWidth;b.classList.add('mal');nota.className='nota';nota.textContent='No conformidad: esa respuesta no cierra con la evidencia. Probá otra.';guardar();return}
     nota.className='nota bien';nota.textContent=c.bien;
     [].forEach.call($('o-ops').children,function(x){x.disabled=true});
-    if(S.q<2){S.desc.push(id);b.classList.add('tach')}
+    if(c.t==='desc'){S.desc.push(id);b.classList.add('tach')}else{S.conf.push(id);b.classList.add('conf')}
     setTimeout(function(){if(S.q<2){S.q++;pintarControl();guardar()}else ir('abrir')},1100);
   }
   function pintarAbrir(){$('a-err').textContent=S.err?'No conformidades en la parte 1: '+S.err:'Parte 1 sin no conformidades'}
@@ -236,6 +240,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-
     for(var i=0;i<S.ev;i++){var li=document.createElement('li'),n=document.createElement('b'),t=document.createElement('span');n.textContent='E'+(i+4);t.textContent=EVID[i];li.appendChild(n);li.appendChild(t);ol.appendChild(li)}
     $('q-cont').textContent='Nueva '+S.ev+' de '+EVID.length;
     $('b-otra').style.display=S.ev>=EVID.length?'none':'';
+    $('b-rendir').style.display=(S.ev>=EVID.length&&S.tries>=2)?'':'none';
   }
   function limpio(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'')}
   function dictamen(ev){
@@ -244,14 +249,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-
     if(!v){nota.textContent='Escribí un nombre para presentar el dictamen.';return}
     if(v.indexOf(n)>=0||v.indexOf('braian')>=0||v.indexOf('brayan')>=0){ir('final');return}
     S.tries++;
-    if(S.ev<EVID.length){S.ev++;pintarQuien();nota.textContent='Dictamen rechazado: no es esa persona. Se libera una evidencia más.'}
-    else nota.textContent='Dictamen rechazado. Ya tenés toda la evidencia: releela con calma.';
+    nota.textContent=S.ev<EVID.length?'Dictamen rechazado: no es esa persona. Cada rechazo baja tu calificación. Pedí otra evidencia o volvé a intentar.':'Dictamen rechazado. Ya tenés toda la evidencia: releela con calma.';
+    pintarQuien();
     $('q-nombre').value='';guardar();
   }
   function pintarFinal(){
     $('f-nombre').textContent=NOMBRE;$('f-area').textContent='Área: '+AREA;$('f-firma').textContent=NOMBRE+', tu amigo invisible';
     var n=S.ev, t, d='Lo resolviste con '+n+' de '+EVID.length+' evidencias nuevas'+(S.tries?' y '+S.tries+' dictamen'+(S.tries>1?'es':'')+' rechazado'+(S.tries>1?'s':''):'')+'.';
-    t=n<=2?'Auditora líder':n<=5?'Auditora senior':'Aprobada con observaciones';
+    var pts=n+S.tries+(S.err||0);
+    t=S.rend?'Caso cerrado con ayuda':pts<=3?'Auditora líder':pts<=6?'Auditora senior':'Aprobada con observaciones';
+    if(S.rend)d='Usaste las '+EVID.length+' evidencias y pediste el informe. El responsable se escondió bien.';
     $('f-calif').textContent=t;$('f-det').textContent=d;
     confeti();
   }
@@ -268,6 +275,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-
   $('b-parte2').addEventListener('click',function(){ir('quien')});
   $('b-otra').addEventListener('click',function(){if(S.ev<EVID.length){S.ev++;pintarQuien();$('q-nota').textContent='';guardar()}});
   $('q-form').addEventListener('submit',dictamen);
+  $('b-rendir').addEventListener('click',function(){S.rend=1;ir('final')});
 
   function start(d){if(d&&d.scr){for(var k in S)if(d[k]!==undefined)S[k]=d[k];ir(S.scr)}}
   if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);else start((window.claude&&window.claude.hot&&window.claude.hot.data)||{});
