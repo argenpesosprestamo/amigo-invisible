@@ -127,6 +127,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-
 .lista li:last-child{border:2px solid var(--cian);background:var(--resalta);box-shadow:0 0 14px rgba(0,229,255,.3)}
 .lista b{font-family:var(--mono);font-size:13px;padding-top:3px;color:var(--cian)}
 .lista span{font-weight:600;font-size:17px;line-height:1.35}
+.prev{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px;color:var(--gris)}
+.prev li{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.prev b{font-family:var(--mono);font-size:13px;color:var(--sello);padding-top:2px}
 .resp{display:grid;gap:10px;margin-top:6px}
 .resp label{font-weight:600}
 .resp input{font:inherit;font-size:18px;padding:13px 12px;border:2px solid var(--sello);border-radius:10px;background:rgba(255,255,255,.08);color:var(--tinta);width:100%}
@@ -134,8 +137,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-
 </style>
 <section class="pant" id="p-quien">
   <div class="hoja">
-    <div class="cab"><span class="eti">Parte 2 · El responsable</span><span class="eti" id="q-cont">Evidencia 1 de 9</span></div>
-    <p style="margin:0">Estas son las evidencias sobre quien dejó el paquete. Podés dar tu dictamen cuando quieras o pedir una más.</p>
+    <div class="cab"><span class="eti">Parte 2 · El responsable</span><span class="eti" id="q-cont">Nueva 1 de 7</span></div>
+    <p class="eti" style="margin:0 0 8px">Evidencias que ya tenías</p>
+    <ul class="prev">
+      <li><b>E1</b>Te regaló una taza para el cortadito de cada mañana.</li>
+      <li><b>E2</b>Su plato favorito termina con un aplauso: el asado.</li>
+      <li><b>E3</b>Sus vacaciones no valen sin arena en la valija.</li>
+    </ul>
+    <p style="margin:14px 0 0">Ahora las nuevas. Podés dar tu dictamen cuando quieras o pedir una más.</p>
     <ol class="lista" id="q-lista"></ol>
     <form class="resp" id="q-form" autocomplete="off">
       <label for="q-nombre">¿Quién es el responsable?</label>
@@ -165,7 +174,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-
     <p class="quien" id="f-nombre"></p>
     <p class="eti" id="f-area"></p>
     <div class="calif"><span class="eti">Calificación de la auditora</span><b id="f-calif"></b><span id="f-det"></span></div>
-    <div class="extra"><span class="eti">Hallazgo adicional no declarado</span><br>El paquete trae algo más que no figuraba en el alcance. Revisalo bien antes de cerrar el expediente.</div>
+    <div class="extra"><span class="eti">Hallazgo adicional no declarado</span><br>Lo que descartaste en el primer control también vino. El set de pulseras no figuraba en el alcance, pero está en el paquete.</div>
     <p class="firma">Sin observaciones. Feliz Navidad y muy buen 2027.<br><span id="f-firma"></span></p>
     <span class="sello" aria-hidden="true">CONFORME</span>
   </div>
@@ -186,9 +195,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-
     {e:'Tiene 365 páginas en blanco esperando a alguien que planifica todo y no deja nada sin fecha.',p:'Dictamen: ¿cuál es el objeto auditado?',ok:'age',bien:'Dictamen correcto.'}
   ];
   var EVID=[
-    'Sus vacaciones solo valen si vuelve con arena en la valija.',
     'Por la calle se da vuelta a mirar, pero autos.',
-    'Su comida favorita no llega por delivery: lleva fuego, paciencia y un aplauso para el asador.',
     'Cuando llega a su casa agarra el joystick: le gusta jugar a la Play.',
     'Los sábados a la mañana no está disponible. Tiene partido de fútbol.',
     'Tiene el corazón rojo y jura que hay un solo Rey de Copas.',
@@ -226,8 +233,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-
 
   function pintarQuien(){
     var ol=$('q-lista');ol.innerHTML='';
-    for(var i=0;i<S.ev;i++){var li=document.createElement('li'),n=document.createElement('b'),t=document.createElement('span');n.textContent='E'+(i+1);t.textContent=EVID[i];li.appendChild(n);li.appendChild(t);ol.appendChild(li)}
-    $('q-cont').textContent='Evidencia '+S.ev+' de '+EVID.length;
+    for(var i=0;i<S.ev;i++){var li=document.createElement('li'),n=document.createElement('b'),t=document.createElement('span');n.textContent='E'+(i+4);t.textContent=EVID[i];li.appendChild(n);li.appendChild(t);ol.appendChild(li)}
+    $('q-cont').textContent='Nueva '+S.ev+' de '+EVID.length;
     $('b-otra').style.display=S.ev>=EVID.length?'none':'';
   }
   function limpio(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'')}
@@ -243,8 +250,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-
   }
   function pintarFinal(){
     $('f-nombre').textContent=NOMBRE;$('f-area').textContent='Área: '+AREA;$('f-firma').textContent=NOMBRE+', tu amigo invisible';
-    var n=S.ev, t, d='Lo resolviste con '+n+' de '+EVID.length+' evidencias'+(S.tries?' y '+S.tries+' dictamen'+(S.tries>1?'es':'')+' rechazado'+(S.tries>1?'s':''):'')+'.';
-    t=n<=3?'Auditora líder':n<=6?'Auditora senior':'Aprobada con observaciones';
+    var n=S.ev, t, d='Lo resolviste con '+n+' de '+EVID.length+' evidencias nuevas'+(S.tries?' y '+S.tries+' dictamen'+(S.tries>1?'es':'')+' rechazado'+(S.tries>1?'s':''):'')+'.';
+    t=n<=2?'Auditora líder':n<=5?'Auditora senior':'Aprobada con observaciones';
     $('f-calif').textContent=t;$('f-det').textContent=d;
     confeti();
   }
